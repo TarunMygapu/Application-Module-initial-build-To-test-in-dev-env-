@@ -1417,7 +1417,8 @@ const ApplicationStatusTableToManageData = ({
  
     // Fetch data from API - using empId parameter name
     const empId = employeeCampusId; // Map prop name to API parameter name
-    const { data: apiData, loading, error } = useApplicationStatusData(empId);
+    const campusCategory = localStorage.getItem("campusCategory");
+    const { data: apiData, loading, error } = useApplicationStatusData(empId,campusCategory);
  
     // Default columns with custom status cell renderer
     const columns = [

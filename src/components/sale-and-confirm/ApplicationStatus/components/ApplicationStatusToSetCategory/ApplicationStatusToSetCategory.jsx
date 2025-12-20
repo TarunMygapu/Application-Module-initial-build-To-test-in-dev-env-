@@ -270,7 +270,7 @@ const ApplicationStatus = () => {
     // localStorage.setItem('category', 'colege');
   }, []);
  
-  const category = localStorage.getItem('category') || 'school'; // Default to school
+  const category = localStorage.getItem('campusCategory');
  
   // Log category for debugging (you can remove this later)
   useEffect(() => {

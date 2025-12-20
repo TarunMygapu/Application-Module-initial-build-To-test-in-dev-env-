@@ -12,9 +12,9 @@ const apiClient = axios.create({
 });
  
 // Fetch application status data by employee ID
-export const getApplicationStatusData = async (empId) => {
+export const getApplicationStatusData = async (empId,category) => {
   try {
-    const response = await apiClient.get(`/application-status/getview/employee-campus/${empId}`);
+    const response = await apiClient.get(`/application-status/status-by-role?empId=${empId}&category=${category}`);
     return response.data;
   } catch (error) {
     // Only log errors for debugging - timeout or server errors
@@ -40,7 +40,7 @@ export const getApplicationStatusData = async (empId) => {
 };
  
 // Hook for application status data
-export const useApplicationStatusData = (empId) => {
+export const useApplicationStatusData = (empId,category) => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -57,7 +57,7 @@ export const useApplicationStatusData = (empId) => {
       try {
         setLoading(true);
         setError(null);
-        const response = await getApplicationStatusData(empId);
+        const response = await getApplicationStatusData(empId,category);
        
         // Transform API response to match table data structure
         const transformedData = transformApiResponseToTableData(response);
@@ -73,7 +73,7 @@ export const useApplicationStatusData = (empId) => {
     };
  
     fetchData();
-  }, [empId]);
+  }, [empId,category]);
  
   return { data, loading, error };
 };

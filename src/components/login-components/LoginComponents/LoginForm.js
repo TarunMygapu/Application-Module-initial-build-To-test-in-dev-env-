@@ -122,6 +122,8 @@ const LoginForm = () => {
           localStorage.setItem("category", resp.category);
         if (resp?.campusName)
           localStorage.setItem("campusName", resp.campusName);
+        if(resp?.campusCategory)
+          localStorage.setItem("campusCategory", resp.campusCategory);
 
         navigate("/scopes");
         return;

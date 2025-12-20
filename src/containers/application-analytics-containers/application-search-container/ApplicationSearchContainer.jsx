@@ -27,10 +27,13 @@ const ApplicationSearchContainer = () => {
   const [search, setSearch] = useState("");
   const [filteredData, setFilteredData] = useState([]);
 
+
+  const empId = localStorage.getItem("empId");
+  const campusCategory = localStorage.getItem("campusCategory");
   // ✅ API fetch function
-  const fetchApp = async () => {
+  const fetchApp = async (empId,campusCategory) => {
     const response = await axios.get(
-      "http://localhost:8080/api/application-status/all_status_list"
+      `http://localhost:8080/api/application-status/status-by-role?empId=${empId}&category=${campusCategory}`
     );
     console.log("Fetched Data →", response.data);
     return response.data ?? [];
@@ -43,7 +46,7 @@ const ApplicationSearchContainer = () => {
     error,
   } = useQuery({
     queryKey: ["appCard"],
-    queryFn: fetchApp,
+    queryFn: () => fetchApp(empId,campusCategory),
   });
 
   // ✅ Handle search
